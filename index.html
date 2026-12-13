@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>US Nodes 订阅</title>
+<style>
+:root{color-scheme:light dark;--bg:#f6f7f9;--card:#fff;--text:#1a1a1a;--muted:#666;--border:#ddd;--accent:#2563eb;--on-accent:#fff}
+@media(prefers-color-scheme:dark){:root{--bg:#111;--card:#1c1c1e;--text:#f2f2f2;--muted:#999;--border:#333;--accent:#3b82f6}}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:var(--bg);color:var(--text)}
+main{max-width:720px;margin:0 auto;padding:24px 16px 48px}
+h1{font-size:24px;margin:8px 0 4px}
+.sub{color:var(--muted);font-size:14px;margin:0 0 20px;line-height:1.6}
+.card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:16px;margin-bottom:12px}
+.card h2{font-size:15px;margin:0 0 10px}
+.url{word-break:break-all;font-size:13px;background:var(--bg);border:1px solid var(--border);border-radius:8px;padding:10px;margin-bottom:10px;font-family:ui-monospace,monospace}
+button{background:var(--accent);color:var(--on-accent);border:0;border-radius:8px;padding:9px 16px;font-size:14px;cursor:pointer}
+button:active{opacity:.8}
+.node{display:flex;align-items:center;gap:10px;padding:12px 0;border-bottom:1px solid var(--border)}
+.node:last-child{border-bottom:0}
+.proto{flex:none;font-size:11px;font-weight:700;text-transform:uppercase;border:1px solid var(--accent);color:var(--accent);border-radius:6px;padding:2px 7px}
+.name{flex:1;font-size:14px;word-break:break-all;line-height:1.5}
+.node button{flex:none;padding:7px 12px;font-size:13px}
+.note{color:var(--muted);font-size:13px;line-height:1.7}
+</style>
+</head>
+<body>
+<main>
+<h1>🇺🇸 US Nodes</h1>
+<p class="sub">只放手机实测跑通的美国节点，未验证的不入库。节点会过期，连不上就是失效了，等更新。</p>
+
+<div class="card">
+<h2>订阅链接（小火箭 / V2RayN / Karing 直接导入）</h2>
+<div class="url" id="subUrl"></div>
+<button id="copySub">复制订阅链接</button>
+</div>
+
+<div class="card">
+<h2>节点列表 <span id="count"></span></h2>
+<div id="list">加载中…</div>
+</div>
+
+<p class="note">说明：本页实时读取仓库里的 us-nodes-sub.txt，订阅更新后本页自动跟随。Clash Mini 可能认不出 base64 订阅，需 YAML 格式时另行索取。</p>
+</main>
+<script>
+var SUB = "https://raw.githubusercontent.com/YY-os/us-nodes/main/us-nodes-sub.txt";
+document.getElementById("subUrl").textContent = SUB;
+
+function copyText(t, btn){
+  function done(){ var o = btn.textContent; btn.textContent = "已复制 ✓"; setTimeout(function(){ btn.textContent = o; }, 1500); }
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(t).then(done, function(){ fallback(); });
+  } else fallback();
+  function fallback(){
+    var ta = document.createElement("textarea");
+    ta.value = t; ta.style.position = "fixed"; ta.style.opacity = "0";
+    document.body.appendChild(ta); ta.select();
+    try { document.execCommand("copy"); done(); } catch(e) { prompt("手动复制：", t); }
+    document.body.removeChild(ta);
+  }
+}
+document.getElementById("copySub").onclick = function(){ copyText(SUB, this); };
+
+fetch("us-nodes-sub.txt", {cache: "no-store"})
+  .then(function(r){ if(!r.ok) throw new Error(r.status); return r.text(); })
+  .then(function(text){
+    var lines;
+    try { lines = atob(text.trim()).split(/\r?\n/); }
+    catch(e) { lines = text.split(/\r?\n/); }
+    lines = lines.map(function(s){ return s.trim(); }).filter(Boolean);
+    document.getElementById("count").textContent = "（" + lines.length + " 条）";
+    var list = document.getElementById("list");
+    list.innerHTML = "";
+    if (!lines.length) { list.textContent = "暂无节点"; return; }
+    lines.forEach(function(line){
+      var proto = (line.split("://")[0] || "?");
+      var name = line.indexOf("#") >= 0 ? line.slice(line.indexOf("#") + 1) : line;
+      try { name = decodeURIComponent(name); } catch(e) {}
+      var row = document.createElement("div"); row.className = "node";
+      var p = document.createElement("span"); p.className = "proto"; p.textContent = proto;
+      var n = document.createElement("span"); n.className = "name"; n.textContent = name;
+      var b = document.createElement("button"); b.textContent = "复制";
+      b.onclick = function(){ copyText(line, b); };
+      row.appendChild(p); row.appendChild(n); row.appendChild(b);
+      list.appendChild(row);
+    });
+  })
+  .catch(function(){
+    document.getElementById("list").textContent = "加载失败，请直接复制上方订阅链接导入。";
+  });
+</script>
+</body>
+</html>
