@@ -1,0 +1,12 @@
+mixed-port: 7890
+allow-lan: false
+mode: rule
+log-level: info
+ipv6: false
+proxies:
+  - {"name": "US-Au1rxx-158.173.4.209", "server": "158.173.4.209", "port": 19999, "udp": true, "type": "ss", "cipher": "aes-256-gcm", "password": "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4="}
+proxy-groups:
+  - {"name": "🚀 节点选择", "type": "select", "proxies": ["♻️ 自动测速", "US-Au1rxx-158.173.4.209"]}
+  - {"name": "♻️ 自动测速", "type": "url-test", "url": "https://www.gstatic.com/generate_204", "interval": 300, "tolerance": 50, "proxies": ["US-Au1rxx-158.173.4.209"]}
+rules:
+  - MATCH,🚀 节点选择
