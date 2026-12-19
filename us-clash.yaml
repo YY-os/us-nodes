@@ -4,13 +4,11 @@ mode: rule
 log-level: info
 ipv6: false
 proxies:
-  - {"name": "US-au1rxx-ss", "server": "31.59.70.18", "port": 19999, "udp": true, "type": "ss", "cipher": "aes-256-gcm", "password": "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4="}
   - {"name": "US-Au1rxx-158.173.4.209", "server": "158.173.4.209", "port": 19999, "udp": true, "type": "ss", "cipher": "aes-256-gcm", "password": "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4="}
   - {"name": "US美国(mibei77.com 米贝节点分享)", "server": "158.173.4.209", "port": 19999, "udp": true, "type": "ss", "cipher": "aes-256-gcm", "password": "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4="}
-  - {"name": "US-agg-vmess", "server": "216.106.182.134", "port": 1270, "udp": true, "type": "vmess", "uuid": "5c040f1d-45db-43bd-8d46-e4950e433735", "alterId": 0, "cipher": "auto", "tls": true, "servername": "xmfhlpy.com", "skip-cert-verify": false}
   - {"name": "US-Au1rxx-40.27.216.72", "server": "40.27.216.72", "port": 19999, "udp": true, "type": "ss", "cipher": "aes-256-gcm", "password": "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4="}
 proxy-groups:
-  - {"name": "🚀 节点选择", "type": "select", "proxies": ["♻️ 自动测速", "US-au1rxx-ss", "US-Au1rxx-158.173.4.209", "US美国(mibei77.com 米贝节点分享)", "US-agg-vmess", "US-Au1rxx-40.27.216.72"]}
-  - {"name": "♻️ 自动测速", "type": "url-test", "url": "https://www.gstatic.com/generate_204", "interval": 300, "tolerance": 50, "proxies": ["US-au1rxx-ss", "US-Au1rxx-158.173.4.209", "US美国(mibei77.com 米贝节点分享)", "US-agg-vmess", "US-Au1rxx-40.27.216.72"]}
+  - {"name": "🚀 节点选择", "type": "select", "proxies": ["♻️ 自动测速", "US-Au1rxx-158.173.4.209", "US美国(mibei77.com 米贝节点分享)", "US-Au1rxx-40.27.216.72"]}
+  - {"name": "♻️ 自动测速", "type": "url-test", "url": "https://www.gstatic.com/generate_204", "interval": 300, "tolerance": 50, "proxies": ["US-Au1rxx-158.173.4.209", "US美国(mibei77.com 米贝节点分享)", "US-Au1rxx-40.27.216.72"]}
 rules:
   - MATCH,🚀 节点选择
