@@ -1,0 +1,21 @@
+mixed-port: 7890
+allow-lan: false
+mode: rule
+log-level: info
+ipv6: false
+proxies:
+  - {"name": "🇭🇰 香港 01 | v2rayfree.cc", "server": "8.210.153.242", "port": 48577, "udp": true, "type": "vmess", "uuid": "dd3c5ce4-6741-4cdb-a54d-bf43475969e5", "alterId": 0, "cipher": "auto", "network": "http"}
+  - {"name": "🇭🇰 香港 02 | v2rayfree.cc", "server": "185.14.47.240", "port": 2086, "udp": true, "type": "vmess", "uuid": "7a8a19ec-94f5-4262-edbe-a308e1d0c66d", "alterId": 0, "cipher": "auto", "network": "ws", "ws-opts": {"path": "/aries"}}
+  - {"name": "🇭🇰 香港 04 | v2rayfree.cc", "server": "8.210.34.212", "port": 51578, "udp": true, "type": "vmess", "uuid": "24cfd28c-a3d7-4028-89e8-b25fdcb28bac", "alterId": 0, "cipher": "auto", "network": "http"}
+  - {"name": "🇭🇰 香港 16", "server": "156.245.232.239", "port": 35043, "udp": true, "type": "vmess", "uuid": "b15e481d-17e4-41a8-84c2-23d4f0514d9a", "alterId": 0, "cipher": "auto", "network": "ws", "ws-opts": {"path": "/"}}
+  - {"name": "🇭🇰HK香港節點丨yoyapai.com", "server": "91.193.58.141", "port": 443, "udp": true, "type": "vless", "uuid": "9419f782-b18e-4c4b-ae95-a7a279fd021f", "tls": true, "servername": "jamph131-1228.pages.dev", "skip-cert-verify": false, "client-fingerprint": "chrome", "network": "ws", "ws-opts": {"path": "Telegram-WangCai2🇨🇳", "headers": {"Host": "jamph131-1228.pages.dev"}}}
+  - {"name": "🇭🇰HK香港節點丨yoyapai.com (2)", "server": "91.193.58.93", "port": 443, "udp": true, "type": "vless", "uuid": "9419f782-b18e-4c4b-ae95-a7a279fd021f", "tls": true, "servername": "jamph131-1228.pages.dev", "skip-cert-verify": false, "client-fingerprint": "chrome", "network": "ws", "ws-opts": {"path": "Telegram-WangCai2🇨🇳", "headers": {"Host": "jamph131-1228.pages.dev"}}}
+  - {"name": "🇭🇰HK香港節點丨yoyapai.com (3)", "server": "91.193.58.195", "port": 443, "udp": true, "type": "vless", "uuid": "9419f782-b18e-4c4b-ae95-a7a279fd021f", "tls": true, "servername": "jamph131-1228.pages.dev", "skip-cert-verify": false, "client-fingerprint": "chrome", "network": "ws", "ws-opts": {"path": "Telegram-WangCai2🇨🇳", "headers": {"Host": "jamph131-1228.pages.dev"}}}
+  - {"name": "🇭🇰HK香港節點丨yoyapai.com (4)", "server": "91.193.58.117", "port": 443, "udp": true, "type": "vless", "uuid": "9419f782-b18e-4c4b-ae95-a7a279fd021f", "tls": true, "servername": "jamph131-1228.pages.dev", "skip-cert-verify": false, "client-fingerprint": "chrome", "network": "ws", "ws-opts": {"path": "Telegram-WangCai2🇨🇳", "headers": {"Host": "jamph131-1228.pages.dev"}}}
+  - {"name": "🇭🇰HK香港丨yoyapai.com", "server": "sclass-00.catcat321.com", "port": 20103, "udp": true, "type": "trojan", "password": "d9064589-74af-432a-9390-5d8a9da281bf", "sni": "hk.catxstar.com", "skip-cert-verify": false}
+  - {"name": "🇭🇰 香港 03 | v2rayfree.cc", "server": "icook.hk", "port": 80, "udp": true, "type": "vmess", "uuid": "3eb05cb6-d2e1-4a31-9f82-514cfa98fe15", "alterId": 0, "cipher": "auto", "network": "ws", "ws-opts": {"path": "/ray?ed=2048", "headers": {"Host": "icook.hk"}}}
+proxy-groups:
+  - {"name": "🚀 节点选择", "type": "select", "proxies": ["♻️ 自动测速", "🇭🇰 香港 01 | v2rayfree.cc", "🇭🇰 香港 02 | v2rayfree.cc", "🇭🇰 香港 04 | v2rayfree.cc", "🇭🇰 香港 16", "🇭🇰HK香港節點丨yoyapai.com", "🇭🇰HK香港節點丨yoyapai.com (2)", "🇭🇰HK香港節點丨yoyapai.com (3)", "🇭🇰HK香港節點丨yoyapai.com (4)", "🇭🇰HK香港丨yoyapai.com", "🇭🇰 香港 03 | v2rayfree.cc"]}
+  - {"name": "♻️ 自动测速", "type": "url-test", "url": "https://www.gstatic.com/generate_204", "interval": 300, "tolerance": 50, "proxies": ["🇭🇰 香港 01 | v2rayfree.cc", "🇭🇰 香港 02 | v2rayfree.cc", "🇭🇰 香港 04 | v2rayfree.cc", "🇭🇰 香港 16", "🇭🇰HK香港節點丨yoyapai.com", "🇭🇰HK香港節點丨yoyapai.com (2)", "🇭🇰HK香港節點丨yoyapai.com (3)", "🇭🇰HK香港節點丨yoyapai.com (4)", "🇭🇰HK香港丨yoyapai.com", "🇭🇰 香港 03 | v2rayfree.cc"]}
+rules:
+  - MATCH,🚀 节点选择
