@@ -5,12 +5,12 @@ log-level: info
 ipv6: false
 proxies:
   - {"name": "🇺🇸_美国_youtube@资源分享师_231", "server": "95.215.201.6", "port": 11371, "udp": true, "type": "vmess", "uuid": "5c040f1d-45db-43bd-8d46-e4950e433735", "alterId": 0, "cipher": "auto", "tls": true, "servername": "xmfhlpy.com", "skip-cert-verify": false}
-  - {"name": "🇺🇸_美国_youtube@资源分享师_433", "server": "76.9.109.79", "port": 52014, "udp": true, "type": "vless", "uuid": "652c1a22-1b2a-42f0-8b01-16de5ca99da3", "flow": "xtls-rprx-vision", "tls": true, "servername": "cloudflare.com", "skip-cert-verify": false, "client-fingerprint": "random", "reality-opts": {"public-key": "JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s", "short-id": "d4b7e8c1a9f2b3e5"}}
-  - {"name": "🇺🇸_美国_youtube@资源分享师_162", "server": "176.116.34.6", "port": 11371, "udp": true, "type": "vmess", "uuid": "5c040f1d-45db-43bd-8d46-e4950e433735", "alterId": 0, "cipher": "auto", "tls": true, "servername": "xmfhlpy.com", "skip-cert-verify": false}
-  - {"name": "🇺🇸_美国_youtube@资源分享师_50", "server": "173.232.182.7", "port": 52014, "udp": true, "type": "vless", "uuid": "652c1a22-1b2a-42f0-8b01-16de5ca99da3", "flow": "xtls-rprx-vision", "tls": true, "servername": "cloudflare.com", "skip-cert-verify": false, "client-fingerprint": "random", "reality-opts": {"public-key": "JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s", "short-id": "d4b7e8c1a9f2b3e5"}}
   - {"name": "US美国(mibei77.com 米贝节点分享)", "server": "158.173.4.209", "port": 19999, "udp": true, "type": "ss", "cipher": "aes-256-gcm", "password": "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4="}
+  - {"name": "🇺🇸_美国_youtube@资源分享师_162", "server": "176.116.34.6", "port": 11371, "udp": true, "type": "vmess", "uuid": "5c040f1d-45db-43bd-8d46-e4950e433735", "alterId": 0, "cipher": "auto", "tls": true, "servername": "xmfhlpy.com", "skip-cert-verify": false}
+  - {"name": "🇺🇸_美国_youtube@资源分享师_161", "server": "69.10.173.62", "port": 19999, "udp": true, "type": "ss", "cipher": "aes-256-gcm", "password": "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4="}
+  - {"name": "🇺🇸_美国_youtube@资源分享师_50", "server": "173.232.182.7", "port": 52014, "udp": true, "type": "vless", "uuid": "652c1a22-1b2a-42f0-8b01-16de5ca99da3", "flow": "xtls-rprx-vision", "tls": true, "servername": "cloudflare.com", "skip-cert-verify": false, "client-fingerprint": "random", "reality-opts": {"public-key": "JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s", "short-id": "d4b7e8c1a9f2b3e5"}}
 proxy-groups:
-  - {"name": "🚀 节点选择", "type": "select", "proxies": ["♻️ 自动测速", "🇺🇸_美国_youtube@资源分享师_231", "🇺🇸_美国_youtube@资源分享师_433", "🇺🇸_美国_youtube@资源分享师_162", "🇺🇸_美国_youtube@资源分享师_50", "US美国(mibei77.com 米贝节点分享)"]}
-  - {"name": "♻️ 自动测速", "type": "url-test", "url": "https://www.gstatic.com/generate_204", "interval": 300, "tolerance": 50, "proxies": ["🇺🇸_美国_youtube@资源分享师_231", "🇺🇸_美国_youtube@资源分享师_433", "🇺🇸_美国_youtube@资源分享师_162", "🇺🇸_美国_youtube@资源分享师_50", "US美国(mibei77.com 米贝节点分享)"]}
+  - {"name": "🚀 节点选择", "type": "select", "proxies": ["♻️ 自动测速", "🇺🇸_美国_youtube@资源分享师_231", "US美国(mibei77.com 米贝节点分享)", "🇺🇸_美国_youtube@资源分享师_162", "🇺🇸_美国_youtube@资源分享师_161", "🇺🇸_美国_youtube@资源分享师_50"]}
+  - {"name": "♻️ 自动测速", "type": "url-test", "url": "https://www.gstatic.com/generate_204", "interval": 300, "tolerance": 50, "proxies": ["🇺🇸_美国_youtube@资源分享师_231", "US美国(mibei77.com 米贝节点分享)", "🇺🇸_美国_youtube@资源分享师_162", "🇺🇸_美国_youtube@资源分享师_161", "🇺🇸_美国_youtube@资源分享师_50"]}
 rules:
   - MATCH,🚀 节点选择
